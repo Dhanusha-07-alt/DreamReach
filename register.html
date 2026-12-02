@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | DreamReach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>🎓 DreamReach</h1>
+        <h2>Create Your Account</h2>
+        <p>Register to discover scholarships.</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Create Password" minlength="8" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" minlength="8" required>
+
+            <button type="submit" class="search-btn">Create Account</button>
+        </form>
+
+        <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</div>
+
+</body>
+</html>

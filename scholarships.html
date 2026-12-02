@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarships | DreamReach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <h2>🎓 DreamReach</h2>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+</nav>
+
+<main class="page-container">
+    <h1>Scholarship Recommendations</h1>
+    <p>Here are the scholarships matching your entered details.</p>
+
+    {% if results %}
+        <div class="feature-container">
+        {% for scholarship in results %}
+            <div class="feature-card">
+                <h3>{{ scholarship['Scholarship'] }}</h3>
+                <p>{{ scholarship['Description'] }}</p>
+                <p><strong>Amount:</strong> ₹{{ scholarship['Amount'] }}</p>
+                <p><strong>Education:</strong> {{ scholarship['Education'] }}</p>
+                <p><strong>Minimum Marks:</strong> {{ scholarship['Min_Marks'] }}%</p>
+                <p><strong>Maximum Income:</strong> ₹{{ scholarship['Max_Income'] }}</p>
+                <p><strong>State:</strong> {{ scholarship['State'] }}</p>
+                <p class="note">Demo scholarship record. Verify official details before applying.</p>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="info-card">
+            <h3>No matching scholarships found.</h3>
+            <p>Try checking your profile details or updating your information.</p>
+            <a href="{{ url_for('profile') }}" class="main-btn">Update Profile</a>
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="secondary-btn">Back to Dashboard</a>
+</main>
+</body>
+</html>
