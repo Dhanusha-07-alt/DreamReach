@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamReach | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🎓 DreamReach</h2>
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#about">About</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Your Dreams Deserve<br>Every Opportunity.</h1>
+        <p>
+            Discover scholarships that match your goals.
+            Take the next step towards your education and future.
+        </p>
+        <a href="{{ url_for('register') }}" class="main-btn">
+            Get Started →
+        </a>
+        <a href="{{ url_for('login') }}" class="secondary-btn">
+            Login
+        </a>
+    </div>
+</section>
+
+<section class="features" id="about">
+    <h2>Why Choose DreamReach?</h2>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>🎓 Find Scholarships</h3>
+            <p>Discover scholarship opportunities based on your education.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>✨ Personalised Matches</h3>
+            <p>Find opportunities that match your eligibility details.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🚀 Reach Your Dreams</h3>
+            <p>Explore financial support for your educational journey.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 DreamReach. Your Dreams, Our Support.</p>
+</footer>
+
+</body>
+</html>
+
