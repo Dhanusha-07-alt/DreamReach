@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | DreamReach</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🎓 DreamReach</h2>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+    </div>
+</nav>
+
+<main class="form-section">
+
+    <div class="form-card">
+
+        <h1>Complete Your Student Profile</h1>
+        <p>Enter your details to discover matching scholarships.</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ user['name'] }}"
+                required
+            >
+
+            <label>Education Level</label>
+            <select name="education" required>
+                <option value="">Select Education</option>
+
+                <option value="Undergraduate"
+                {% if user['education'] == 'Undergraduate' %}selected{% endif %}>
+                    Undergraduate
+                </option>
+
+                <option value="Postgraduate"
+                {% if user['education'] == 'Postgraduate' %}selected{% endif %}>
+                    Postgraduate
+                </option>
+            </select>
+
+            <label>Select Your Engineering Course</label>
+            <select name="course" required>
+
+                <option value="">Choose Your Course</option>
+
+                {% for course in [
+                    'Computer Science and Engineering',
+                    'Information Science and Engineering',
+                    'Artificial Intelligence and Machine Learning',
+                    'Artificial Intelligence and Data Science',
+                    'Electronics and Communication Engineering',
+                    'Electrical and Electronics Engineering',
+                    'Mechanical Engineering',
+                    'Civil Engineering',
+                    'Biotechnology',
+                    'Information Technology',
+                    'Computer Science and Business Systems',
+                    'Other'
+                ] %}
+
+                <option value="{{ course }}"
+                {% if user['course'] == course %}selected{% endif %}>
+                    {{ course }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>State</label>
+            <select name="state" required>
+                <option value="">Select State</option>
+
+                {% for state in [
+                    'Karnataka',
+                    'Andhra Pradesh',
+                    'Telangana',
+                    'Tamil Nadu',
+                    'Kerala',
+                    'Maharashtra',
+                    'Other'
+                ] %}
+
+                <option value="{{ state }}"
+                {% if user['state'] == state %}selected{% endif %}>
+                    {{ state }}
+                </option>
+
+                {% endfor %}
+            </select>
+
+            <label>Percentage / Marks (%)</label>
+            <input
+                type="number"
+                name="percentage"
+                min="0"
+                max="100"
+                step="0.01"
+                value="{{ user['percentage'] if user['percentage'] is not none else '' }}"
+                required
+            >
+
+            <label>Annual Family Income (₹)</label>
+            <input
+                type="number"
+                name="income"
+                min="0"
+                value="{{ user['income'] if user['income'] is not none else '' }}"
+                required
+            >
+
+            <label>Eligibility Category (Optional)</label>
+            <select name="category">
+
+                <option value="">Prefer not to say</option>
+
+                {% for category in [
+                    'General',
+                    'OBC',
+                    'SC',
+                    'ST',
+                    'EWS',
+                    'Other'
+                ] %}
+
+                <option value="{{ category }}"
+                {% if user['category'] == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="main-btn">
+                Save Student Details
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
