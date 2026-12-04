@@ -37,6 +37,18 @@ img {
     box-shadow: 0 2px 12px rgba(0,0,0,0.06);
 }
 
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar .brand img {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
 .navbar h2 {
     color: #3867d6;
 }
@@ -53,6 +65,17 @@ img {
     color: white;
     padding: 10px 18px;
     border-radius: 8px;
+}
+
+/* AUTHENTICATION LOGO */
+
+.auth-logo {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 15px;
+    object-fit: contain;
 }
 
 /* HOMEPAGE HERO */
@@ -239,6 +262,10 @@ footer {
         margin-left: 8px;
     }
 
+    .navbar .brand img {
+        width: 150px;
+    }
+
     .hero {
         min-height: auto;
         padding: 65px 7%;
@@ -272,6 +299,15 @@ footer {
         padding: 15px 4%;
     }
 
+    .navbar .brand {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .navbar .brand img {
+        width: 140px;
+    }
+
     .navbar h2 {
         font-size: 23px;
     }
@@ -280,6 +316,10 @@ footer {
         display: inline-block;
         margin: 5px;
         font-size: 14px;
+    }
+
+    .auth-logo {
+        width: 150px;
     }
 
     .hero {
