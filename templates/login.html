@@ -127,64 +127,6 @@
             background: #5630a8;
         }
 
-        .social-login {
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-            margin-top: 22px;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ddd4f3;
-            border-radius: 9px;
-            background: white;
-            color: #333;
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .social-btn:hover {
-            background: #f5f0ff;
-            border-color: #8054d8;
-        }
-
-        .google-icon {
-            font-size: 21px;
-            font-weight: bold;
-            color: #4285F4;
-        }
-
-        .microsoft-icon {
-            display: grid;
-            grid-template-columns: 9px 9px;
-            grid-template-rows: 9px 9px;
-            gap: 2px;
-        }
-
-        .microsoft-icon span:nth-child(1) {
-            background: #f25022;
-        }
-
-        .microsoft-icon span:nth-child(2) {
-            background: #7fba00;
-        }
-
-        .microsoft-icon span:nth-child(3) {
-            background: #00a4ef;
-        }
-
-        .microsoft-icon span:nth-child(4) {
-            background: #ffb900;
-        }
-
         .register-text {
             text-align: center;
             margin-top: 25px;
@@ -286,25 +228,6 @@
             </button>
 
         </form>
-
-        <div class="social-login">
-
-            <a href="{{ url_for('google_login') }}" class="social-btn">
-                <span class="google-icon">G</span>
-                Continue with Google
-            </a>
-
-            <a href="{{ url_for('microsoft_login') }}" class="social-btn">
-                <span class="microsoft-icon">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-                Continue with Microsoft
-            </a>
-
-        </div>
 
         <p class="register-text">
             New student?
