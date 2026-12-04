@@ -9,21 +9,164 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        body {
+            background: linear-gradient(135deg, #faf5ff, #eee4ff);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 12px 5%;
+            min-height: 90px;
         }
 
         .brand img {
-            width: 180px;
-            height: auto;
+            width: 75px;
+            height: 75px;
             object-fit: contain;
+            border-radius: 12px;
         }
 
-        @media (max-width: 550px) {
-            .brand img {
-                width: 140px;
+        .nav-btn {
+            background: linear-gradient(120deg, #8b20ed, #5410b5);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(84,16,181,0.2);
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #8054d8, #4b209e);
+            color: white;
+            padding: 45px;
+            border-radius: 22px;
+            box-shadow: 0 12px 30px rgba(75,32,158,0.2);
+            margin-bottom: 35px;
+        }
+
+        .welcome-card h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            font-size: 17px;
+            color: #eee5ff;
+        }
+
+        .section-heading {
+            color: #301078;
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(80,30,150,0.09);
+            border: 1px solid #e8d9ff;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 13px 30px rgba(80,30,150,0.15);
+        }
+
+        .feature-card h3 {
+            color: #42128e;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #65577f;
+            margin-bottom: 23px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: linear-gradient(120deg, #8b20ed, #5410b5);
+            color: white;
+            padding: 12px 23px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(84,16,181,0.2);
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #e8d9ff;
+            box-shadow: 0 8px 25px rgba(80,30,150,0.09);
+        }
+
+        .info-card h3 {
+            font-size: 23px;
+            color: #42128e;
+            margin-bottom: 18px;
+        }
+
+        .info-card p {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee5ff;
+            color: #554477;
+        }
+
+        .info-card p:last-child {
+            border-bottom: none;
+        }
+
+        .info-card strong {
+            color: #301078;
+        }
+
+        @media (max-width: 650px) {
+            .page-container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .welcome-card {
+                padding: 30px 22px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                font-size: 24px;
+            }
+
+            .feature-card,
+            .info-card {
+                padding: 23px;
             }
         }
     </style>
@@ -35,8 +178,7 @@
 
     <div class="brand">
         <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo"
-             style="width:180px; height:auto;">
+             alt="DreamReach Logo">
         <h2>DreamReach</h2>
     </div>
 
@@ -47,8 +189,9 @@
 <main class="page-container">
 
     <section class="welcome-card">
-        <h1>Welcome, {{ user['name'] }}!</h1>
+        <h1>Welcome, {{ user['name'] }}! 👋</h1>
         <p>Your journey towards educational opportunities starts here.</p>
+        <p>Explore scholarships, complete your profile and move closer to your dreams!</p>
     </section>
 
     <h2 class="section-heading">Your Student Dashboard</h2>
@@ -59,15 +202,15 @@
             <h3>👤 Student Profile</h3>
             <p>Add or update your education and eligibility details.</p>
             <a class="main-btn" href="{{ url_for('profile') }}">
-                Complete Profile
+                Complete Profile →
             </a>
         </div>
 
         <div class="feature-card">
             <h3>🎓 Find Scholarships</h3>
-            <p>Discover scholarships matching your details.</p>
+            <p>Discover scholarships matching your details and eligibility.</p>
             <a class="main-btn" href="{{ url_for('scholarships') }}">
-                Find Scholarships
+                Find Scholarships →
             </a>
         </div>
 
@@ -75,7 +218,7 @@
 
     <div class="info-card">
 
-        <h3>Your Account</h3>
+        <h3>📋 Your Account</h3>
 
         <p><strong>Name:</strong> {{ user['name'] }}</p>
         <p><strong>Email:</strong> {{ user['email'] }}</p>
