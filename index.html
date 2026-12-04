@@ -4,62 +4,375 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DreamReach | Home</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>DreamReach | Your Scholarship Journey</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #faf7ff;
+            color: #25105e;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            background: white;
+            box-shadow: 0 3px 15px #d9c5ff;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            color: #5420b5;
+            font-size: 27px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #66548b;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #29105f;
+            font-weight: 600;
+            margin: 8px;
+        }
+
+        .nav-btn {
+            background: #6020c5;
+            color: white !important;
+            padding: 12px 23px;
+            border-radius: 30px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 55px 6%;
+            gap: 30px;
+            background: linear-gradient(120deg, #f9f5ff, #e9d9ff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 570px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #7826d9;
+        }
+
+        .hero p {
+            font-size: 21px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #4810a5, #8528e5);
+            color: white;
+            padding: 17px 30px;
+            border-radius: 35px;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .hero-image {
+            width: 48%;
+            max-width: 570px;
+            border-radius: 28px;
+            object-fit: cover;
+            box-shadow: 0 12px 30px #bca0e4;
+        }
+
+        /* FEATURE STRIP */
+
+        .feature-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: -5px 4% 45px;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px #dfd0f5;
+            position: relative;
+        }
+
+        .strip-item {
+            text-align: center;
+            padding: 10px;
+            border-right: 1px solid #dfcaff;
+        }
+
+        .strip-item:last-child {
+            border: none;
+        }
+
+        .strip-item .symbol {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .strip-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .strip-item p {
+            font-size: 14px;
+            color: #65547e;
+        }
+
+        /* ABOUT SECTION */
+
+        .features {
+            padding: 35px 6% 65px;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px 22px;
+            border-radius: 22px;
+            box-shadow: 0 5px 20px #e4d6f8;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .feature-card .symbol {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #6421bd;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #665b7c;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            background: #301064;
+            color: white;
+        }
+
+        @media(max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .feature-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .navbar a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .feature-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .strip-item {
+                border-right: none;
+                border-bottom: 1px solid #dfcaff;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <nav class="navbar">
-    <h2>🎓 DreamReach</h2>
+
+    <div class="brand">
+        <img src="{{ url_for('static', filename='dreamreach-logo.jpg') }}"
+             alt="DreamReach Logo">
+
+        <div>
+            <h2>DreamReach</h2>
+            <p>Explore • Apply • Grow</p>
+        </div>
+    </div>
+
     <div>
         <a href="{{ url_for('home') }}">Home</a>
         <a href="#about">About</a>
         <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+        <a href="{{ url_for('register') }}" class="nav-btn">Register</a>
     </div>
+
 </nav>
 
 <section class="hero">
+
     <div class="hero-content">
-        <h1>Your Dreams Deserve<br>Every Opportunity.</h1>
+
+        <h1>
+            Welcome to<br>
+            <span>DreamReach</span>
+        </h1>
+
         <p>
-            Discover scholarships that match your goals.
-            Take the next step towards your education and future.
+            Your Gateway to Scholarships,
+            Higher Education and a Brighter Future.
         </p>
+
         <a href="{{ url_for('register') }}" class="main-btn">
-            Get Started →
+            Explore Scholarships →
         </a>
-        <a href="{{ url_for('login') }}" class="secondary-btn">
-            Login
-        </a>
+
     </div>
+
+    <img class="hero-image"
+         src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1000"
+         alt="Students celebrating graduation">
+
+</section>
+
+<section class="feature-strip">
+
+    <div class="strip-item">
+        <div class="symbol">🎓</div>
+        <h3>Discover Scholarships</h3>
+        <p>Find the right opportunities</p>
+    </div>
+
+    <div class="strip-item">
+        <div class="symbol">📄</div>
+        <h3>Apply Easily</h3>
+        <p>Explore educational support</p>
+    </div>
+
+    <div class="strip-item">
+        <div class="symbol">📊</div>
+        <h3>Track Progress</h3>
+        <p>Stay updated on your journey</p>
+    </div>
+
+    <div class="strip-item">
+        <div class="symbol">🏆</div>
+        <h3>Achieve Your Goals</h3>
+        <p>Build a brighter future</p>
+    </div>
+
 </section>
 
 <section class="features" id="about">
+
     <h2>Why Choose DreamReach?</h2>
 
     <div class="feature-container">
+
         <div class="feature-card">
-            <h3>🎓 Find Scholarships</h3>
-            <p>Discover scholarship opportunities based on your education.</p>
+            <div class="symbol">🎯</div>
+            <h3>Personalized Recommendations</h3>
+            <p>
+                Discover scholarships that match your
+                education, marks and family income.
+            </p>
         </div>
 
         <div class="feature-card">
-            <h3>✨ Personalised Matches</h3>
-            <p>Find opportunities that match your eligibility details.</p>
+            <div class="symbol">🎓</div>
+            <h3>Scholarship Opportunities</h3>
+            <p>
+                Explore educational funding opportunities
+                based on your eligibility.
+            </p>
         </div>
 
         <div class="feature-card">
-            <h3>🚀 Reach Your Dreams</h3>
-            <p>Explore financial support for your educational journey.</p>
+            <div class="symbol">🚀</div>
+            <h3>Reach Your Dreams</h3>
+            <p>
+                Take the next step towards your
+                educational goals and bright future.
+            </p>
         </div>
+
     </div>
+
 </section>
 
 <footer>
-    <p>© 2026 DreamReach. Your Dreams, Our Support.</p>
+    <p>© 2026 DreamReach. Explore • Apply • Grow.</p>
 </footer>
 
 </body>
 </html>
-
