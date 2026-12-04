@@ -7,16 +7,44 @@
     <title>Student Profile | DreamReach</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media (max-width: 550px) {
+            .brand img {
+                width: 140px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <nav class="navbar">
-    <h2>🎓 DreamReach</h2>
+
+    <div class="brand">
+        <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
+             alt="DreamReach Logo"
+             style="width:180px; height:auto;">
+        <h2>DreamReach</h2>
+    </div>
+
     <div>
         <a href="{{ url_for('dashboard') }}">Dashboard</a>
         <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
     </div>
+
 </nav>
 
 <main class="form-section">
