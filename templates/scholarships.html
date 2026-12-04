@@ -9,21 +9,199 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        body {
+            background: linear-gradient(135deg, #faf5ff, #eee4ff);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 12px 5%;
+            min-height: 90px;
         }
 
         .brand img {
-            width: 180px;
-            height: auto;
+            width: 75px;
+            height: 75px;
             object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .scholarship-nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .scholarship-nav a:first-child {
+            color: #5410b5;
+            font-weight: bold;
+        }
+
+        .nav-btn {
+            background: linear-gradient(120deg, #8b20ed, #5410b5);
+            color: white;
+            padding: 11px 23px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto 60px;
+        }
+
+        .scholarship-header {
+            background: linear-gradient(120deg, #8054d8, #4b209e);
+            color: white;
+            text-align: center;
+            padding: 42px 25px;
+            border-radius: 22px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 30px rgba(75,32,158,0.18);
+        }
+
+        .scholarship-header h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 10px;
+        }
+
+        .scholarship-header p {
+            color: #eee5ff;
+            font-size: 17px;
+        }
+
+        .results-heading {
+            color: #301078;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #e8d9ff;
+            box-shadow: 0 8px 25px rgba(80,30,150,0.09);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 30px rgba(80,30,150,0.15);
+        }
+
+        .feature-card h3 {
+            color: #42128e;
+            font-size: 21px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card p {
+            color: #65577f;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .feature-card strong {
+            color: #301078;
+        }
+
+        .amount {
+            background: #f2eaff;
+            color: #5410b5 !important;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0 !important;
+        }
+
+        .note {
+            background: #fff7e8;
+            color: #8a5b12 !important;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 17px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e8d9ff;
+            box-shadow: 0 8px 25px rgba(80,30,150,0.09);
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: #42128e;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #65577f;
+            margin-bottom: 22px;
+        }
+
+        .main-btn,
+        .secondary-btn {
+            display: inline-block;
+            background: linear-gradient(120deg, #8b20ed, #5410b5);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover,
+        .secondary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(84,16,181,0.2);
+        }
+
+        .back-dashboard {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 750px) {
+            .page-container {
+                width: 92%;
+                margin: 25px auto 40px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .scholarship-header {
+                padding: 32px 18px;
+            }
+
+            .feature-card {
+                padding: 23px;
+            }
         }
 
         @media (max-width: 550px) {
-            .brand img {
-                width: 140px;
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .scholarship-nav {
+                gap: 15px;
             }
         }
     </style>
@@ -35,13 +213,12 @@
 
     <div class="brand">
         <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo"
-             style="width:180px; height:auto;">
+             alt="DreamReach Logo">
         <h2>DreamReach</h2>
     </div>
 
-    <div>
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <div class="scholarship-nav">
+        <a href="{{ url_for('dashboard') }}">← Dashboard</a>
         <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
     </div>
 
@@ -49,11 +226,14 @@
 
 <main class="page-container">
 
-    <h1>Scholarship Recommendations</h1>
-
-    <p>Here are the scholarships matching your entered details.</p>
+    <section class="scholarship-header">
+        <h1>🎓 Scholarship Recommendations</h1>
+        <p>Discover educational opportunities that match your profile and eligibility.</p>
+    </section>
 
     {% if results %}
+
+        <h2 class="results-heading">✨ Scholarships Matching Your Profile</h2>
 
         <div class="feature-container">
 
@@ -61,13 +241,12 @@
 
             <div class="feature-card">
 
-                <h3>{{ scholarship['Scholarship'] }}</h3>
+                <h3>🏆 {{ scholarship['Scholarship'] }}</h3>
 
                 <p>{{ scholarship['Description'] }}</p>
 
-                <p>
-                    <strong>Amount:</strong>
-                    ₹{{ scholarship['Amount'] }}
+                <p class="amount">
+                    Amount: ₹{{ scholarship['Amount'] }}
                 </p>
 
                 <p>
@@ -104,7 +283,7 @@
 
         <div class="info-card">
 
-            <h3>No matching scholarships found.</h3>
+            <h3>No Matching Scholarships Found</h3>
 
             <p>
                 Try checking your profile details or updating your information.
@@ -118,9 +297,11 @@
 
     {% endif %}
 
-    <a href="{{ url_for('dashboard') }}" class="secondary-btn">
-        Back to Dashboard
-    </a>
+    <div class="back-dashboard">
+        <a href="{{ url_for('dashboard') }}" class="secondary-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
 
 </main>
 
