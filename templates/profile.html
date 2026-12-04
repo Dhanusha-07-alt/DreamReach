@@ -9,21 +9,151 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        body {
+            background: linear-gradient(135deg, #faf5ff, #eee4ff);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 12px 5%;
+            min-height: 90px;
         }
 
         .brand img {
-            width: 180px;
-            height: auto;
+            width: 75px;
+            height: 75px;
             object-fit: contain;
+            border-radius: 12px;
         }
 
-        @media (max-width: 550px) {
-            .brand img {
-                width: 140px;
+        .profile-nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .profile-nav a:first-child {
+            color: #5410b5;
+            font-weight: bold;
+        }
+
+        .nav-btn {
+            background: linear-gradient(120deg, #8b20ed, #5410b5);
+            color: white;
+            padding: 11px 23px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .form-section {
+            width: 100%;
+            padding: 40px 15px 60px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px 45px;
+            border-radius: 22px;
+            border: 1px solid #e8d9ff;
+            box-shadow: 0 12px 35px rgba(80,30,150,0.12);
+        }
+
+        .form-card h1 {
+            color: #301078;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .form-card > p {
+            text-align: center;
+            color: #76658f;
+            margin-bottom: 30px;
+        }
+
+        .form-card form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-card label {
+            color: #39206f;
+            font-weight: 700;
+            margin-bottom: 7px;
+            margin-top: 14px;
+        }
+
+        .form-card input,
+        .form-card select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd4f3;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            background: #fff;
+            color: #39206f;
+            font-family: inherit;
+        }
+
+        .form-card input:focus,
+        .form-card select:focus {
+            border-color: #8054d8;
+            box-shadow: 0 0 0 3px #eee5ff;
+        }
+
+        .form-card button {
+            width: 100%;
+            border: none;
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            justify-content: center;
+        }
+
+        .error {
+            color: #d93025;
+            background: #fff0ef;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .profile-note {
+            background: #f5efff;
+            color: #5630a8;
+            border-left: 4px solid #8054d8;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .form-section {
+                padding: 25px 12px;
+            }
+
+            .form-card {
+                padding: 28px 20px;
+            }
+
+            .form-card h1 {
+                font-size: 25px;
+            }
+
+            .profile-nav {
+                gap: 15px;
             }
         }
     </style>
@@ -35,13 +165,12 @@
 
     <div class="brand">
         <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo"
-             style="width:180px; height:auto;">
+             alt="DreamReach Logo">
         <h2>DreamReach</h2>
     </div>
 
-    <div>
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <div class="profile-nav">
+        <a href="{{ url_for('dashboard') }}">← Dashboard</a>
         <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
     </div>
 
@@ -51,8 +180,12 @@
 
     <div class="form-card">
 
-        <h1>Complete Your Student Profile</h1>
-        <p>Enter your details to discover matching scholarships.</p>
+        <h1>Complete Your Student Profile 🎓</h1>
+        <p>Tell us about yourself to discover matching scholarships.</p>
+
+        <div class="profile-note">
+            ✨ Complete your student details to help DreamReach find suitable scholarship opportunities.
+        </div>
 
         {% if error %}
             <p class="error">{{ error }}</p>
@@ -132,6 +265,7 @@
                 </option>
 
                 {% endfor %}
+
             </select>
 
             <label>Percentage / Marks (%)</label>
@@ -178,7 +312,7 @@
             </select>
 
             <button type="submit" class="main-btn">
-                Save Student Details
+                Save Student Details →
             </button>
 
         </form>
