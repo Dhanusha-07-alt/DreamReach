@@ -1,6 +1,5 @@
 
 /* GENERAL SETTINGS */
-
 * {
     margin: 0;
     padding: 0;
@@ -23,18 +22,16 @@ a {
     text-decoration: none;
 }
 
-
 /* NAVIGATION BAR */
-
 .navbar {
-    min-height: 115px;
-    padding: 12px 5%;
+    min-height: 105px;
+    padding: 10px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: rgba(255,255,255,0.95);
-    border-bottom: 2px solid #d8b4fe;
+    background: #ffffff;
+    border-bottom: 2px solid #e5d2ff;
     box-shadow: 0 4px 18px rgba(90,30,170,0.08);
     flex-wrap: wrap;
 }
@@ -47,15 +44,14 @@ a {
 }
 
 .brand img {
-    width: 105px;
-    height: 105px;
+    width: 85px;
+    height: 85px;
     border-radius: 50%;
     object-fit: cover;
-    border: none;
 }
 
 .brand h2 {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 800;
     color: #321078;
 }
@@ -70,12 +66,12 @@ a {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 23px;
 }
 
 .nav-links a {
     color: #24105e;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     transition: 0.3s;
 }
@@ -87,7 +83,7 @@ a {
 .nav-links .active {
     background: #5410b5;
     color: white;
-    padding: 12px 27px;
+    padding: 10px 23px;
     border-radius: 30px;
 }
 
@@ -98,7 +94,7 @@ a {
 }
 
 .login-btn {
-    padding: 11px 25px;
+    padding: 10px 23px;
     border: 2px solid #6512d0;
     color: #5410b5;
     border-radius: 30px;
@@ -106,7 +102,7 @@ a {
 }
 
 .register-btn {
-    padding: 12px 25px;
+    padding: 12px 23px;
     background: linear-gradient(120deg, #8b20ed, #5410b5);
     color: white;
     border-radius: 30px;
@@ -118,28 +114,27 @@ a {
     transform: translateY(-2px);
 }
 
-
 /* HERO SECTION */
-
 .hero {
-    min-height: 480px;
-    padding: 55px 5%;
+    min-height: 470px;
+    padding: 45px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 35px;
-    background: linear-gradient(110deg, #fffaff, #e9d5ff, #f5eaff);
+    gap: 30px;
+    background: linear-gradient(110deg, #fffaff, #ead8ff, #f5eaff);
     position: relative;
+    overflow: hidden;
 }
 
 .hero-content {
-    flex: 1;
+    flex: 0 0 43%;
     max-width: 550px;
     z-index: 1;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 5vw, 70px);
+    font-size: clamp(42px, 5vw, 66px);
     font-weight: 850;
     line-height: 1.12;
     color: #271064;
@@ -152,11 +147,11 @@ a {
 }
 
 .hero p {
-    font-size: 23px;
+    font-size: 21px;
     font-weight: 600;
     line-height: 1.5;
     color: #28136b;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .explore-btn {
@@ -165,8 +160,8 @@ a {
     gap: 18px;
     background: linear-gradient(120deg, #6810c8, #3f078f);
     color: white;
-    padding: 16px 32px;
-    font-size: 19px;
+    padding: 15px 29px;
+    font-size: 18px;
     font-weight: bold;
     border-radius: 35px;
     box-shadow: 0 8px 20px rgba(80,10,160,0.2);
@@ -175,7 +170,6 @@ a {
 
 .explore-btn:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(80,10,160,0.3);
 }
 
 .explore-btn span {
@@ -183,29 +177,28 @@ a {
 }
 
 .hero-image {
-    flex: 1.15;
+    flex: 1 1 57%;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
+    min-width: 0;
 }
 
 .hero-image img {
+    display: block;
     width: 100%;
-    max-width: 680px;
-    height: 430px;
-    object-fit: cover;
-    border-radius: 28px;
-    box-shadow: 0 12px 35px rgba(65,15,130,0.15);
+    max-width: 720px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 22px;
 }
 
-
 /* QUICK FEATURES */
-
 .quick-features {
     width: 94%;
     margin: -10px auto 35px;
     padding: 25px 20px;
-    background: rgba(255,255,255,0.95);
+    background: rgba(255,255,255,0.97);
     border-radius: 25px;
     box-shadow: 0 10px 30px rgba(100,40,180,0.14);
     display: grid;
@@ -229,20 +222,20 @@ a {
 }
 
 .feature-icon {
-    min-width: 65px;
-    width: 65px;
-    height: 65px;
+    min-width: 60px;
+    width: 60px;
+    height: 60px;
     display: flex;
     justify-content: center;
     align-items: center;
     background: linear-gradient(135deg, #a13bf0, #4b0aaf);
     color: white;
-    font-size: 29px;
+    font-size: 27px;
     border-radius: 50%;
 }
 
 .quick-feature h3 {
-    font-size: 17px;
+    font-size: 16px;
     color: #271064;
     margin-bottom: 3px;
 }
@@ -252,9 +245,7 @@ a {
     color: #554477;
 }
 
-
 /* WHY CHOOSE SECTION */
-
 .why-section {
     padding: 25px 5% 60px;
 }
@@ -294,7 +285,7 @@ a {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 650;
     color: #301078;
 }
@@ -313,9 +304,7 @@ a {
     border-radius: 50%;
 }
 
-
 /* FOOTER */
-
 footer {
     padding: 30px 15px;
     background: #291064;
@@ -334,11 +323,8 @@ footer p {
     color: #e4d4ff;
 }
 
-
 /* TABLET RESPONSIVENESS */
-
 @media (max-width: 1000px) {
-
     .navbar {
         justify-content: center;
     }
@@ -350,11 +336,11 @@ footer p {
     }
 
     .hero {
-        padding: 45px 5%;
+        padding: 40px 5%;
     }
 
-    .hero-image img {
-        height: 350px;
+    .hero-content {
+        flex-basis: 43%;
     }
 
     .quick-features {
@@ -370,11 +356,8 @@ footer p {
     }
 }
 
-
 /* MOBILE RESPONSIVENESS */
-
 @media (max-width: 600px) {
-
     .navbar {
         flex-direction: column;
         padding: 15px;
@@ -382,8 +365,8 @@ footer p {
     }
 
     .brand img {
-        width: 80px;
-        height: 80px;
+        width: 75px;
+        height: 75px;
     }
 
     .brand h2 {
@@ -392,6 +375,8 @@ footer p {
 
     .nav-links {
         gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -405,7 +390,11 @@ footer p {
     .hero {
         flex-direction: column;
         text-align: center;
-        padding: 45px 6%;
+        padding: 40px 6%;
+    }
+
+    .hero-content {
+        flex-basis: auto;
     }
 
     .hero h1 {
@@ -421,9 +410,15 @@ footer p {
         padding: 13px 23px;
     }
 
+    .hero-image {
+        width: 100%;
+        justify-content: center;
+    }
+
     .hero-image img {
-        height: 260px;
-        border-radius: 20px;
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
     }
 
     .quick-features {
@@ -466,11 +461,8 @@ footer p {
     }
 }
 
-
 /* VERY SMALL SCREENS */
-
 @media (max-width: 380px) {
-
     .hero h1 {
         font-size: 34px;
     }
