@@ -5,15 +5,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | DreamReach</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media (max-width: 550px) {
+            .brand img {
+                width: 140px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
 <nav class="navbar">
-    <h2>🎓 DreamReach</h2>
+
+    <div class="brand">
+        <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
+             alt="DreamReach Logo"
+             style="width:180px; height:auto;">
+        <h2>DreamReach</h2>
+    </div>
+
     <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+
 </nav>
 
 <main class="page-container">
+
     <section class="welcome-card">
         <h1>Welcome, {{ user['name'] }}!</h1>
         <p>Your journey towards educational opportunities starts here.</p>
@@ -22,26 +54,37 @@
     <h2 class="section-heading">Your Student Dashboard</h2>
 
     <div class="feature-container">
+
         <div class="feature-card">
             <h3>👤 Student Profile</h3>
             <p>Add or update your education and eligibility details.</p>
-            <a class="main-btn" href="{{ url_for('profile') }}">Complete Profile</a>
+            <a class="main-btn" href="{{ url_for('profile') }}">
+                Complete Profile
+            </a>
         </div>
 
         <div class="feature-card">
             <h3>🎓 Find Scholarships</h3>
             <p>Discover scholarships matching your details.</p>
-            <a class="main-btn" href="{{ url_for('scholarships') }}">Find Scholarships</a>
+            <a class="main-btn" href="{{ url_for('scholarships') }}">
+                Find Scholarships
+            </a>
         </div>
+
     </div>
 
     <div class="info-card">
+
         <h3>Your Account</h3>
+
         <p><strong>Name:</strong> {{ user['name'] }}</p>
         <p><strong>Email:</strong> {{ user['email'] }}</p>
         <p><strong>Education:</strong> {{ user['education'] or 'Not added yet' }}</p>
         <p><strong>Course:</strong> {{ user['course'] or 'Not added yet' }}</p>
+
     </div>
+
 </main>
+
 </body>
 </html>
