@@ -5,13 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | DreamReach</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .auth-logo {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        @media (max-width: 550px) {
+            .auth-logo {
+                width: 150px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="auth-container">
+
     <div class="auth-card">
-        <h1>🎓 DreamReach</h1>
+
+        <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
+             alt="DreamReach Logo"
+             class="auth-logo">
+
         <h2>Create Your Account</h2>
         <p>Register to discover scholarships.</p>
 
@@ -20,16 +43,42 @@
         {% endif %}
 
         <form method="POST">
-            <input type="text" name="name" placeholder="Full Name" required>
-            <input type="email" name="email" placeholder="Email Address" required>
-            <input type="password" name="password" placeholder="Create Password" minlength="8" required>
-            <input type="password" name="confirm_password" placeholder="Confirm Password" minlength="8" required>
 
-            <button type="submit" class="search-btn">Create Account</button>
+            <input type="text"
+                   name="name"
+                   placeholder="Full Name"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Create Password"
+                   minlength="8"
+                   required>
+
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm Password"
+                   minlength="8"
+                   required>
+
+            <button type="submit" class="search-btn">
+                Create Account
+            </button>
+
         </form>
 
-        <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+        <p>
+            Already registered?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
     </div>
+
 </div>
 
 </body>
