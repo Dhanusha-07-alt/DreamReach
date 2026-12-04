@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DreamReach | Your Scholarship Journey</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -15,8 +14,7 @@
 <nav class="navbar">
 
     <a href="{{ url_for('home') }}" class="brand">
-        <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo">
+        <img src="{{ url_for('static', filename='website_logo.jpeg') }}" alt="DreamReach Logo">
         <div>
             <h2>DreamReach</h2>
             <span>Explore • Apply • Grow</span>
@@ -38,12 +36,10 @@
 
 </nav>
 
-
 <!-- HERO SECTION -->
 <section class="hero">
 
     <div class="hero-content">
-
         <h1>
             Welcome to<br>
             <span>DreamReach</span>
@@ -57,17 +53,15 @@
         <a href="#features" class="explore-btn">
             Explore Scholarships <span>→</span>
         </a>
-
     </div>
 
     <div class="hero-image">
         <img
-            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1100&q=85"
-            alt="University students celebrating their education">
+            src="{{ url_for('static', filename='dreamreach_reference_students.png') }}"
+            alt="DreamReach students">
     </div>
 
 </section>
-
 
 <!-- QUICK FEATURES -->
 <section class="quick-features" id="features">
@@ -106,7 +100,6 @@
 
 </section>
 
-
 <!-- WHY CHOOSE DREAMREACH -->
 <section class="why-section" id="about">
 
@@ -141,7 +134,6 @@
     </div>
 
 </section>
-
 
 <!-- FOOTER -->
 <footer id="help">
