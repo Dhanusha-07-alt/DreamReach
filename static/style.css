@@ -45,8 +45,11 @@ img {
 
 .navbar .brand img {
     width: 180px;
-    height: auto;
-    object-fit: contain;
+    height: 180px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
 }
 
 .navbar h2 {
@@ -67,15 +70,17 @@ img {
     border-radius: 8px;
 }
 
-/* AUTHENTICATION LOGO */
+/* LOGIN AND REGISTER LOGO */
 
 .auth-logo {
     display: block;
     width: 180px;
+    height: 180px;
     max-width: 100%;
-    height: auto;
     margin: 0 auto 15px;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 50%;
+    border: none;
 }
 
 /* HOMEPAGE HERO */
@@ -264,6 +269,7 @@ footer {
 
     .navbar .brand img {
         width: 150px;
+        height: 150px;
     }
 
     .hero {
@@ -306,6 +312,7 @@ footer {
 
     .navbar .brand img {
         width: 140px;
+        height: 140px;
     }
 
     .navbar h2 {
@@ -320,6 +327,7 @@ footer {
 
     .auth-logo {
         width: 150px;
+        height: 150px;
     }
 
     .hero {
