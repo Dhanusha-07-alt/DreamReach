@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,15 +23,8 @@
 
     <div class="nav-links">
         <a href="{{ url_for('home') }}" class="active">Home</a>
-        <a href="#features">Scholarships</a>
-        <a href="{{ url_for('login') }}">Dashboard</a>
         <a href="#about">About</a>
         <a href="#help">Help</a>
-    </div>
-
-    <div class="nav-actions">
-        <a href="{{ url_for('login') }}" class="login-btn">Login</a>
-        <a href="{{ url_for('register') }}" class="register-btn">Register</a>
     </div>
 
 </nav>
@@ -49,9 +43,11 @@
             Higher Education and a Brighter Future.
         </p>
 
-        <a href="#features" class="explore-btn">
-            Explore Scholarships <span>→</span>
-        </a>
+        <!-- LOGIN AND REGISTER BUTTONS -->
+        <div class="nav-actions">
+            <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+            <a href="{{ url_for('register') }}" class="register-btn">Register</a>
+        </div>
     </div>
 
     <div class="hero-image">
