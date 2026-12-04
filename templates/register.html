@@ -6,20 +6,143 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | DreamReach</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
     <style>
-        .auth-logo {
-            width: 180px;
-            height: auto;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto 20px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        @media (max-width: 550px) {
-            .auth-logo {
-                width: 150px;
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #eee5ff, #d8c5ff, #f8f5ff);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: -140px;
+            left: -100px;
+            width: 400px;
+            height: 300px;
+            background: #a879e8;
+            border-radius: 50%;
+            opacity: 0.25;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -180px;
+            right: -100px;
+            width: 500px;
+            height: 350px;
+            background: #8952d0;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 470px;
+            background: white;
+            padding: 35px 40px;
+            border-radius: 22px;
+            box-shadow: 0 12px 40px rgba(75, 35, 125, 0.15);
+            text-align: center;
+        }
+
+        .auth-logo {
+            width: 145px;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 15px;
+        }
+
+        h2 {
+            color: #54258c;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .error {
+            color: #d32f2f;
+            margin-bottom: 15px;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 13px;
+            border: 1px solid #ded2ee;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            color: #555;
+        }
+
+        form input:focus,
+        form select:focus {
+            border-color: #8045c6;
+            box-shadow: 0 0 5px rgba(128, 69, 198, 0.2);
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #7138b5;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .register-btn:hover {
+            background: #57258f;
+        }
+
+        .auth-links {
+            margin-top: 22px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .auth-links a {
+            color: #7138b5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 22px;
+            }
+
+            h2 {
+                font-size: 23px;
             }
         }
     </style>
@@ -27,56 +150,95 @@
 
 <body>
 
-<div class="auth-container">
+<div class="auth-card">
 
-    <div class="auth-card">
+    <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
+         alt="DreamReach Logo"
+         class="auth-logo">
 
-        <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo"
-             class="auth-logo">
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Join DreamReach today!</p>
 
-        <h2>Create Your Account</h2>
-        <p>Register to discover scholarships.</p>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
 
-        {% if error %}
-            <p class="error">{{ error }}</p>
-        {% endif %}
+    <form method="POST">
 
-        <form method="POST">
+        <input type="text"
+               name="name"
+               placeholder="Full Name"
+               required>
 
-            <input type="text"
-                   name="name"
-                   placeholder="Full Name"
-                   required>
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
 
-            <input type="email"
-                   name="email"
-                   placeholder="Email Address"
-                   required>
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               minlength="8"
+               required>
 
-            <input type="password"
-                   name="password"
-                   placeholder="Create Password"
-                   minlength="8"
-                   required>
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm Password"
+               minlength="8"
+               required>
 
-            <input type="password"
-                   name="confirm_password"
-                   placeholder="Confirm Password"
-                   minlength="8"
-                   required>
+        <select name="state" required>
+            <option value="" disabled selected>Select State</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunachal Pradesh</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Chhattisgarh</option>
+            <option>Goa</option>
+            <option>Gujarat</option>
+            <option>Haryana</option>
+            <option>Himachal Pradesh</option>
+            <option>Jharkhand</option>
+            <option>Karnataka</option>
+            <option>Kerala</option>
+            <option>Madhya Pradesh</option>
+            <option>Maharashtra</option>
+            <option>Manipur</option>
+            <option>Meghalaya</option>
+            <option>Mizoram</option>
+            <option>Nagaland</option>
+            <option>Odisha</option>
+            <option>Punjab</option>
+            <option>Rajasthan</option>
+            <option>Sikkim</option>
+            <option>Tamil Nadu</option>
+            <option>Telangana</option>
+            <option>Tripura</option>
+            <option>Uttar Pradesh</option>
+            <option>Uttarakhand</option>
+            <option>West Bengal</option>
+        </select>
 
-            <button type="submit" class="search-btn">
-                Create Account
-            </button>
+        <select name="education_level" required>
+            <option value="" disabled selected>Education Level</option>
+            <option>School</option>
+            <option>Diploma</option>
+            <option>Undergraduate</option>
+            <option>Postgraduate</option>
+            <option>PhD</option>
+        </select>
 
-        </form>
+        <button type="submit" class="register-btn">
+            Register →
+        </button>
 
+    </form>
+
+    <div class="auth-links">
         <p>
-            Already registered?
-            <a href="{{ url_for('login') }}">Login</a>
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login here →</a>
         </p>
-
     </div>
 
 </div>
