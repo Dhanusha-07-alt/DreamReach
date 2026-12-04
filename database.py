@@ -33,16 +33,16 @@ def create_tables():
     connection.close()
 
 
-def register_user(name, email, password):
+def register_user(name, email, password, education="", state=""):
     connection = get_connection()
 
     try:
         hashed_password = generate_password_hash(password)
 
         connection.execute("""
-            INSERT INTO users (name, email, password)
-            VALUES (?, ?, ?)
-        """, (name, email, hashed_password))
+            INSERT INTO users (name, email, password, education, state)
+            VALUES (?, ?, ?, ?, ?)
+        """, (name, email, hashed_password, education, state))
 
         connection.commit()
         return True
