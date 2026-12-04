@@ -9,19 +9,129 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <style>
-        .auth-logo {
-            width: 180px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eee8ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 12px 40px rgba(75, 43, 130, 0.15);
+        }
+
+        .welcome-panel {
+            width: 45%;
+            background: linear-gradient(145deg, #8054d8, #5630a8);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 45px;
+        }
+
+        .welcome-panel img {
+            width: 210px;
+            max-width: 100%;
             height: auto;
             object-fit: contain;
-            display: block;
-            margin: 0 auto 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+        }
+
+        .welcome-panel h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-panel p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #eee6ff;
+        }
+
+        .login-panel {
+            width: 55%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 55px 65px;
+        }
+
+        .login-panel h2 {
+            color: #39206f;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .error {
+            color: #d93025;
+            background: #fff0ef;
+            padding: 10px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 1px solid #ddd4f3;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .login-form input:focus {
+            border-color: #8054d8;
+            box-shadow: 0 0 0 2px #eee5ff;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: #7045c5;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: #5630a8;
         }
 
         .social-login {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-top: 20px;
+            gap: 13px;
+            margin-top: 22px;
         }
 
         .social-btn {
@@ -31,14 +141,13 @@
             gap: 12px;
             width: 100%;
             padding: 13px;
-            border: 1px solid #ddd;
+            border: 1px solid #ddd4f3;
             border-radius: 9px;
             background: white;
             color: #333;
             font-size: 15px;
             font-weight: 600;
             text-decoration: none;
-            cursor: pointer;
             transition: 0.3s;
         }
 
@@ -48,7 +157,7 @@
         }
 
         .google-icon {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: bold;
             color: #4285F4;
         }
@@ -75,26 +184,92 @@
         .microsoft-icon span:nth-child(4) {
             background: #ffb900;
         }
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+
+        .register-text a,
+        .back-home a {
+            color: #7045c5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-text a:hover,
+        .back-home a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 15px;
+            }
+
+            .auth-wrapper {
+                flex-direction: column;
+            }
+
+            .welcome-panel,
+            .login-panel {
+                width: 100%;
+            }
+
+            .welcome-panel {
+                padding: 35px 20px;
+            }
+
+            .welcome-panel img {
+                width: 150px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 27px;
+            }
+
+            .login-panel {
+                padding: 35px 25px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<div class="auth-container">
-    <div class="auth-card">
+<div class="auth-wrapper">
+
+    <div class="welcome-panel">
 
         <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo"
-             class="auth-logo">
+             alt="DreamReach Logo">
 
-        <h2>Login to DreamReach</h2>
-        <p>Continue your journey</p>
+        <h1>DreamReach</h1>
+
+        <p>
+            Your dreams deserve an opportunity.
+            Discover scholarships, explore opportunities
+            and take the next step towards your future.
+        </p>
+
+    </div>
+
+    <div class="login-panel">
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to continue your DreamReach journey.</p>
 
         {% if error %}
             <p class="error">{{ error }}</p>
         {% endif %}
 
-        <form method="POST">
+        <form method="POST" class="login-form">
 
             <input type="email"
                    name="email"
@@ -106,7 +281,7 @@
                    placeholder="Password"
                    required>
 
-            <button type="submit" class="search-btn">
+            <button type="submit" class="login-button">
                 Login
             </button>
 
@@ -131,15 +306,17 @@
 
         </div>
 
-        <p>New student?
+        <p class="register-text">
+            New student?
             <a href="{{ url_for('register') }}">Register here</a>
         </p>
 
-        <p>
-            <a href="{{ url_for('home') }}">Back to Home</a>
+        <p class="back-home">
+            <a href="{{ url_for('home') }}">← Back to Home</a>
         </p>
 
     </div>
+
 </div>
 
 </body>
