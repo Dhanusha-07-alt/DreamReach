@@ -39,8 +39,8 @@
         }
 
         .brand img {
-            width: 75px;
-            height: 75px;
+            width: 180px;
+            height: auto;
             object-fit: contain;
         }
 
@@ -215,6 +215,8 @@
             color: white;
         }
 
+        /* RESPONSIVE DESIGN */
+
         @media(max-width: 850px) {
             .hero {
                 flex-direction: column;
@@ -239,6 +241,10 @@
                 justify-content: center;
             }
 
+            .brand img {
+                width: 150px;
+            }
+
             .navbar a {
                 display: inline-block;
                 margin: 7px;
@@ -258,26 +264,33 @@
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="navbar">
 
     <div class="brand">
-        <img src="{{ url_for('static', filename='dreamreach-logo.jpg') }}"
-             alt="DreamReach Logo">
+
+        <img src="website_logo.jpeg"
+             alt="DreamReach Logo"
+             style="width:180px; height:auto;">
 
         <div>
             <h2>DreamReach</h2>
             <p>Explore • Apply • Grow</p>
         </div>
+
     </div>
 
     <div>
-        <a href="{{ url_for('home') }}">Home</a>
+        <a href="index.html">Home</a>
         <a href="#about">About</a>
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}" class="nav-btn">Register</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-btn">Register</a>
     </div>
 
 </nav>
+
+<!-- HERO SECTION -->
 
 <section class="hero">
 
@@ -293,7 +306,7 @@
             Higher Education and a Brighter Future.
         </p>
 
-        <a href="{{ url_for('register') }}" class="main-btn">
+        <a href="register.html" class="main-btn">
             Explore Scholarships →
         </a>
 
@@ -304,6 +317,8 @@
          alt="Students celebrating graduation">
 
 </section>
+
+<!-- FEATURE STRIP -->
 
 <section class="feature-strip">
 
@@ -332,6 +347,8 @@
     </div>
 
 </section>
+
+<!-- ABOUT SECTION -->
 
 <section class="features" id="about">
 
@@ -369,6 +386,8 @@
     </div>
 
 </section>
+
+<!-- FOOTER -->
 
 <footer>
     <p>© 2026 DreamReach. Explore • Apply • Grow.</p>
