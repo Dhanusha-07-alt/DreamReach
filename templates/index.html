@@ -4,97 +4,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DreamReach | Home</title>
+    <title>DreamReach | Your Scholarship Journey</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <style>
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand img {
-            width: 180px;
-            height: auto;
-            object-fit: contain;
-        }
-
-        @media (max-width: 550px) {
-            .brand img {
-                width: 140px;
-            }
-        }
-    </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION BAR -->
 <nav class="navbar">
 
-    <div class="brand">
+    <a href="{{ url_for('home') }}" class="brand">
         <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-             alt="DreamReach Logo"
-             style="width:180px; height:auto;">
-        <h2>DreamReach</h2>
+             alt="DreamReach Logo">
+        <div>
+            <h2>DreamReach</h2>
+            <span>Explore • Apply • Grow</span>
+        </div>
+    </a>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="active">Home</a>
+        <a href="#features">Scholarships</a>
+        <a href="{{ url_for('login') }}">Dashboard</a>
+        <a href="#about">About</a>
+        <a href="#help">Help</a>
     </div>
 
-    <div>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="#about">About</a>
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+    <div class="nav-actions">
+        <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+        <a href="{{ url_for('register') }}" class="register-btn">Register</a>
     </div>
 
 </nav>
 
+
+<!-- HERO SECTION -->
 <section class="hero">
+
     <div class="hero-content">
 
-        <h1>Your Dreams Deserve<br>Every Opportunity.</h1>
+        <h1>
+            Welcome to<br>
+            <span>DreamReach</span>
+        </h1>
 
         <p>
-            Discover scholarships that match your goals.
-            Take the next step towards your education and future.
+            Your Gateway to Scholarships,<br>
+            Higher Education and a Brighter Future.
         </p>
 
-        <a href="{{ url_for('register') }}" class="main-btn">
-            Get Started →
-        </a>
-
-        <a href="{{ url_for('login') }}" class="secondary-btn">
-            Login
+        <a href="#features" class="explore-btn">
+            Explore Scholarships <span>→</span>
         </a>
 
     </div>
-</section>
 
-<section class="features" id="about">
-
-    <h2>Why Choose DreamReach?</h2>
-
-    <div class="feature-container">
-
-        <div class="feature-card">
-            <h3>🎓 Find Scholarships</h3>
-            <p>Discover scholarship opportunities based on your education.</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>✨ Personalised Matches</h3>
-            <p>Find opportunities that match your eligibility details.</p>
-        </div>
-
-        <div class="feature-card">
-            <h3>🚀 Reach Your Dreams</h3>
-            <p>Explore financial support for your educational journey.</p>
-        </div>
-
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1100&q=85"
+            alt="University students celebrating their education">
     </div>
 
 </section>
 
-<footer>
-    <p>© 2026 DreamReach. Your Dreams, Our Support.</p>
+
+<!-- QUICK FEATURES -->
+<section class="quick-features" id="features">
+
+    <div class="quick-feature">
+        <div class="feature-icon">🎓</div>
+        <div>
+            <h3>Discover Scholarships</h3>
+            <p>Find the right opportunities</p>
+        </div>
+    </div>
+
+    <div class="quick-feature">
+        <div class="feature-icon">📄</div>
+        <div>
+            <h3>Apply Easily</h3>
+            <p>Complete your application online</p>
+        </div>
+    </div>
+
+    <div class="quick-feature">
+        <div class="feature-icon">📊</div>
+        <div>
+            <h3>Track Progress</h3>
+            <p>Stay updated on your journey</p>
+        </div>
+    </div>
+
+    <div class="quick-feature">
+        <div class="feature-icon">🏆</div>
+        <div>
+            <h3>Achieve Your Goals</h3>
+            <p>Build a brighter future</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE DREAMREACH -->
+<section class="why-section" id="about">
+
+    <div class="section-title">
+        <span></span>
+        <h2>Why Choose <strong>DreamReach?</strong></h2>
+        <span></span>
+    </div>
+
+    <div class="why-container">
+
+        <div class="why-item">
+            <span>✓</span>
+            Personalized Recommendations
+        </div>
+
+        <div class="why-item">
+            <span>✓</span>
+            Trusted Scholarship Information
+        </div>
+
+        <div class="why-item">
+            <span>✓</span>
+            Easy & Secure Platform
+        </div>
+
+        <div class="why-item">
+            <span>✓</span>
+            Support at Every Step
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="help">
+    <h3>DreamReach</h3>
+    <p>Your Dreams, Our Support.</p>
+    <p>© 2026 DreamReach. All Rights Reserved.</p>
 </footer>
 
 </body>
