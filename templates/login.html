@@ -6,201 +6,129 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | DreamReach</title>
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 15px;
-            background: linear-gradient(135deg, #eee5ff, #d8c5ff, #f8f5ff);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: -140px;
-            left: -100px;
-            width: 400px;
-            height: 300px;
-            background: #a879e8;
-            border-radius: 50%;
-            opacity: 0.25;
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            bottom: -180px;
-            right: -100px;
-            width: 500px;
-            height: 350px;
-            background: #8952d0;
-            border-radius: 50%;
-            opacity: 0.2;
-        }
-
-        .auth-card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 440px;
-            background: white;
-            padding: 40px;
-            border-radius: 22px;
-            box-shadow: 0 12px 40px rgba(75, 35, 125, 0.15);
-            text-align: center;
-        }
-
         .auth-logo {
-            width: 150px;
+            width: 180px;
             height: auto;
             object-fit: contain;
+            display: block;
             margin: 0 auto 20px;
         }
 
-        h2 {
-            color: #54258c;
-            font-size: 28px;
-            margin-bottom: 8px;
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
         }
 
-        .subtitle {
-            color: #777;
-            margin-bottom: 28px;
-        }
-
-        .error {
-            color: #d32f2f;
-            margin-bottom: 15px;
-        }
-
-        form input {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 17px;
-            border: 1px solid #ded2ee;
-            border-radius: 10px;
-            font-size: 15px;
-            outline: none;
-        }
-
-        form input:focus {
-            border-color: #8045c6;
-            box-shadow: 0 0 5px rgba(128, 69, 198, 0.2);
-        }
-
-        .login-btn {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            background: #7138b5;
-            color: white;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 5px;
-        }
-
-        .login-btn:hover {
-            background: #57258f;
-        }
-
-        .or-divider {
+        .social-btn {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 12px;
-            color: #999;
-            margin: 25px 0;
-        }
-
-        .or-divider::before,
-        .or-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #e5ddec;
-        }
-
-        .auth-links {
-            margin-top: 25px;
-            color: #666;
-            font-size: 14px;
-        }
-
-        .auth-links a {
-            color: #7138b5;
-            font-weight: bold;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            background: white;
+            color: #333;
+            font-size: 15px;
+            font-weight: 600;
             text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
         }
 
-        .auth-links a:hover {
-            text-decoration: underline;
+        .social-btn:hover {
+            background: #f5f0ff;
+            border-color: #8054d8;
         }
 
-        .back-home {
-            margin-top: 18px;
+        .google-icon {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4285F4;
         }
 
-        @media (max-width: 480px) {
-            .auth-card {
-                padding: 28px 22px;
-            }
-
-            h2 {
-                font-size: 24px;
-            }
+        .microsoft-icon {
+            display: grid;
+            grid-template-columns: 9px 9px;
+            grid-template-rows: 9px 9px;
+            gap: 2px;
         }
+
+        .microsoft-icon span:nth-child(1) { background: #f25022; }
+        .microsoft-icon span:nth-child(2) { background: #7fba00; }
+        .microsoft-icon span:nth-child(3) { background: #00a4ef; }
+        .microsoft-icon span:nth-child(4) { background: #ffb900; }
     </style>
 </head>
 
 <body>
 
-<div class="auth-card">
+<div class="auth-container">
+    <div class="auth-card">
 
-    <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
-         alt="DreamReach Logo"
-         class="auth-logo">
+        <img src="{{ url_for('static', filename='website_logo.jpeg') }}"
+             alt="DreamReach Logo"
+             class="auth-logo">
 
-    <h2>Login to DreamReach</h2>
-    <p class="subtitle">Continue your journey</p>
+        <h2>Login to DreamReach</h2>
+        <p>Continue your journey</p>
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
 
-    <form method="POST">
-        <input type="email" name="email"
-               placeholder="Email Address" required>
+        <form method="POST">
 
-        <input type="password" name="password"
-               placeholder="Password" required>
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
 
-        <button type="submit" class="login-btn">Login →</button>
-    </form>
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
 
-    <div class="or-divider">OR</div>
+            <button type="submit" class="search-btn">
+                Login
+            </button>
 
-    <div class="auth-links">
-        <p>Don't have an account?
-            <a href="{{ url_for('register') }}">Register here →</a>
+        </form>
+
+        <div class="social-login">
+
+            <a href="{{ url_for('google_login') }}" class="social-btn">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </a>
+
+            <a href="{{ url_for('microsoft_login') }}" class="social-btn">
+                <span class="microsoft-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                Continue with Microsoft
+            </a>
+
+        </div>
+
+        <p>New student?
+            <a href="{{ url_for('register') }}">Register here</a>
         </p>
 
-        <p class="back-home">
-            <a href="{{ url_for('home') }}">← Back to Home</a>
+        <p>
+            <a href="{{ url_for('home') }}">Back to Home</a>
         </p>
+
     </div>
-
 </div>
 
 </body>
