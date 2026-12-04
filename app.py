@@ -45,8 +45,15 @@ def register():
         password = request.form.get("password", "")
         confirm_password = request.form.get("confirm_password", "")
 
+        # NEW: Get education level and state
+        education = request.form.get("education_level", "")
+        state = request.form.get("state", "")
+
         if not name or not email:
             error = "Please enter your name and email."
+
+        elif not education or not state:
+            error = "Please select your education level and state."
 
         elif len(password) < 8:
             error = "Password must contain at least 8 characters."
@@ -55,7 +62,14 @@ def register():
             error = "Passwords do not match."
 
         else:
-            success = register_user(name, email, password)
+            # NEW: Save education and state in database
+            success = register_user(
+                name,
+                email,
+                password,
+                education=education,
+                state=state
+            )
 
             if success:
                 return redirect(url_for("login"))
